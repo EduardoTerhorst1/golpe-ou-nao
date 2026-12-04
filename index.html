@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golpe ou Não?</title>
+<meta name="description" content="Aprenda a reconhecer golpes no WhatsApp e no Pix.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <h1>Golpe ou Não?</h1>
+  <p><strong>Olá! Que bom ter você aqui. 👋</strong></p>
+  <p>Golpistas são espertos, e qualquer pessoa pode cair em um golpe. Vamos aprender juntos, com calma, a se proteger no WhatsApp e no Pix.</p>
+  <div class="barra" role="group" aria-label="Acessibilidade">
+    <button type="button" id="menor" aria-label="Diminuir letra">A−</button>
+    <button type="button" id="maior" aria-label="Aumentar letra">A+</button>
+    <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    <button type="button" id="ouvir">🔊 Ouvir a página</button>
+    <button type="button" id="parar">Parar áudio</button>
+  </div>
+</header>
+<nav aria-label="Seções">
+  <div class="abas" role="tablist" aria-label="Escolha o que você quer ver">
+    <button type="button" role="tab" id="aba-quiz" aria-controls="quiz" aria-selected="true"><span class="icone" aria-hidden="true">🎯</span><span><strong>Praticar</strong><small>Teste o seu olhar</small></span></button>
+    <button type="button" role="tab" id="aba-verificador" aria-controls="verificador" aria-selected="false"><span class="icone" aria-hidden="true">🔍</span><span><strong>Tirar uma dúvida</strong><small>Analise uma mensagem</small></span></button>
+    <button type="button" role="tab" id="aba-proteger" aria-controls="proteger" aria-selected="false"><span class="icone" aria-hidden="true">🛡️</span><span><strong>Como se proteger</strong><small>Cuidados simples</small></span></button>
+    <button type="button" role="tab" id="aba-socorro" aria-controls="socorro" aria-selected="false"><span class="icone" aria-hidden="true">🆘</span><span><strong>Caí em um golpe</strong><small>Veja o que fazer</small></span></button>
+  </div>
+</nav>
+<main id="conteudo">
+
+  <section id="registro" hidden aria-labelledby="t-reg">
+    <h2 id="t-reg">Quer registrar sua participação? (opcional)</h2>
+    <p>Este site faz parte de um projeto da minha faculdade. Se você permitir, vou guardar apenas o seu <strong>primeiro nome</strong>, a data, o horário e o resultado do treino, para incluir no relatório. Não digite CPF, telefone nem senhas. Se quiser apagar o registro depois, é só falar comigo, Eduardo Terhorst.</p>
+    <form id="form-reg">
+      <label for="nome">Como você se chama? (só o primeiro nome)</label>
+      <input id="nome" maxlength="30" autocomplete="given-name" required>
+      <label class="linha"><input type="checkbox" id="aceito" required> Tenho 18 anos ou mais e autorizo esse registro.</label>
+      <button type="submit">Quero participar</button>
+    </form>
+    <p id="status-reg" role="status"></p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="aba-quiz" tabindex="0">
+    <h2 id="t-quiz">Vamos praticar: é golpe ou não?</h2>
+    <p>Leia cada mensagem com calma. Não há pressa, e errar aqui faz parte do aprendizado.</p>
+    <p id="progresso"></p>
+    <blockquote id="mensagem" tabindex="-1"></blockquote>
+    <div class="opcoes" id="opcoes">
+      <button type="button" data-r="golpe">🚫 Parece golpe</button>
+      <button type="button" data-r="ok">✅ Parece normal</button>
+    </div>
+    <div id="retorno" role="status"></div>
+    <button type="button" id="proxima" hidden>Próxima</button>
+  </section>
+
+  <section id="verificador" role="tabpanel" aria-labelledby="aba-verificador" tabindex="0" hidden>
+    <h2 id="t-ver">Recebeu algo estranho?</h2>
+    <p>Copie a mensagem e cole aqui. Vou procurar sinais de alerta. Fique tranquilo: a análise é feita no seu próprio aparelho e <strong>o texto não é enviado nem guardado</strong>.</p>
+    <label for="texto">Mensagem que você recebeu</label>
+    <textarea id="texto" rows="5"></textarea>
+    <button type="button" id="analisar">Analisar mensagem</button>
+    <div id="analise" role="status"></div>
+  </section>
+
+  <section id="proteger" role="tabpanel" aria-labelledby="aba-proteger" tabindex="0" hidden>
+    <h2 id="t-pro">Pequenos cuidados que fazem diferença</h2>
+    <ol>
+      <li><strong>Ative a confirmação em duas etapas no WhatsApp:</strong> Configurações → Conta → Confirmação em duas etapas → Ativar.</li>
+      <li><strong>Não conte a ninguém o código de 6 números</strong> que chega por SMS.</li>
+      <li><strong>Um parente ou amigo pediu dinheiro?</strong> Antes de fazer o Pix, ligue para o número que você já conhece.</li>
+      <li><strong>Antes de confirmar o Pix,</strong> leia com calma o nome de quem vai receber.</li>
+      <li><strong>Desconfie de pressa,</strong> prêmios e links. Se a dúvida for sobre o banco, abra você mesmo o aplicativo.</li>
+      <li><strong>Combine uma palavra secreta</strong> com a família para confirmar pedidos de dinheiro.</li>
+    </ol>
+  </section>
+
+  <section id="socorro" role="tabpanel" aria-labelledby="aba-socorro" tabindex="0" hidden>
+    <h2 id="t-soc">Caí em um golpe. E agora?</h2>
+    <p><strong>Respire fundo. A culpa não é sua, e pedir ajuda não é motivo de vergonha.</strong> Siga estes passos:</p>
+    <ol>
+      <li><strong>Fale com o seu banco imediatamente</strong>, pelo aplicativo ou telefone oficial. Conteste o Pix e peça a devolução pelo Mecanismo Especial de Devolução (MED). O prazo é de até <strong>80 dias</strong>, mas, quanto antes, melhor. A devolução não é garantida.</li>
+      <li><strong>Guarde as provas:</strong> comprovante, conversa e número do golpista.</li>
+      <li><strong>Registre um boletim de ocorrência</strong> em uma delegacia ou na delegacia on-line do seu estado.</li>
+      <li><strong>Avise seus contatos</strong> caso tenham clonado seu WhatsApp ou usado seu nome.</li>
+      <li><strong>Perdeu o WhatsApp?</strong> Entre de novo com o seu número e o código recebido por SMS. Em “Dispositivos conectados”, saia dos aparelhos que não reconhecer.</li>
+    </ol>
+  </section>
+
+  <section id="opiniao" hidden aria-labelledby="t-op">
+    <h2 id="t-op">Sua opinião é muito importante</h2>
+    <p>Conte o que achou. Isso me ajuda a melhorar o site.</p>
+    <p><a class="botao" id="link-opiniao" target="_blank" rel="noopener">Dar minha opinião</a></p>
+  </section>
+</main>
+<footer>
+  <p>Feito por Eduardo Terhorst, estudante de Análise e Desenvolvimento de Sistemas, como projeto de extensão. ODS 4, 10 e 16.</p>
+  <p>Compartilhe com quem você gosta. 💚</p>
+  <p>Conteúdo educativo. Não substitui o atendimento do seu banco ou da polícia.</p>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

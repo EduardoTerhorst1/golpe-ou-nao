@@ -27,6 +27,7 @@
     <button type="button" role="tab" id="aba-verificador" aria-controls="verificador" aria-selected="false"><span class="icone" aria-hidden="true">🔍</span><span><strong>Tirar uma dúvida</strong><small>Analise uma mensagem</small></span></button>
     <button type="button" role="tab" id="aba-proteger" aria-controls="proteger" aria-selected="false"><span class="icone" aria-hidden="true">🛡️</span><span><strong>Como se proteger</strong><small>Cuidados simples</small></span></button>
     <button type="button" role="tab" id="aba-socorro" aria-controls="socorro" aria-selected="false"><span class="icone" aria-hidden="true">🆘</span><span><strong>Caí em um golpe</strong><small>Veja o que fazer</small></span></button>
+    <button type="button" role="tab" id="aba-opiniao" aria-controls="opiniao" aria-selected="false" hidden><span class="icone" aria-hidden="true">💬</span><span><strong>Sua opinião</strong><small>Conte o que achou</small></span></button>
   </div>
 </nav>
 <main id="conteudo">
@@ -89,10 +90,11 @@
     </ol>
   </section>
 
-  <section id="opiniao" hidden aria-labelledby="t-op">
+  <section id="opiniao" role="tabpanel" aria-labelledby="aba-opiniao" tabindex="0" hidden>
     <h2 id="t-op">Sua opinião é muito importante</h2>
     <p>Conte o que achou. Isso me ajuda a melhorar o site.</p>
-    <p><a class="botao" id="link-opiniao" target="_blank" rel="noopener">Dar minha opinião</a></p>
+    <p>No celular, fica mais fácil responder em tela cheia: <a class="botao" id="link-opiniao" target="_blank" rel="noopener">Abrir o formulário em outra página</a></p>
+    <div id="quadro-opiniao"></div>
   </section>
 </main>
 <footer>

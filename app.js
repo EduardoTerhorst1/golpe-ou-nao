@@ -20,7 +20,21 @@ $("ouvir").onclick = () => {
 $("parar").onclick = () => window.speechSynthesis && speechSynthesis.cancel();
 
 /* ---------- Abas ---------- */
-const abas = [...document.querySelectorAll('[role="tab"]')];
+/* ---------- Opinião (Google Forms dentro do site) ---------- */
+if (CONFIG.urlFormulario) {
+  $("aba-opiniao").hidden = false;
+  $("link-opiniao").href = CONFIG.urlFormulario;
+  // Só links completos do Google Forms (terminados em /viewform) podem ser exibidos dentro da página.
+  if (/^https:\/\/docs\.google\.com\/forms\/.+\/viewform/.test(CONFIG.urlFormulario)) {
+    const quadro = document.createElement("iframe");
+    quadro.title = "Formulário de opinião";
+    quadro.loading = "lazy";
+    quadro.src = CONFIG.urlFormulario + (CONFIG.urlFormulario.includes("?") ? "&" : "?") + "embedded=true";
+    $("quadro-opiniao").append(quadro);
+  }
+}
+
+const abas = [...document.querySelectorAll('[role="tab"]')].filter(a => !a.hidden);
 function abrirAba(aba) {
   abas.forEach(a => {
     const ativa = a === aba;
@@ -64,7 +78,6 @@ $("form-reg").onsubmit = async e => {
     $("status-reg").textContent = "Não conseguimos enviar. Confira sua internet e tente de novo.";
   }
 };
-if (CONFIG.urlFormulario) { $("opiniao").hidden = false; $("link-opiniao").href = CONFIG.urlFormulario; }
 
 /* ---------- Treino (mensagens fictícias) ---------- */
 const perguntas = [
@@ -103,6 +116,10 @@ $("proxima").onclick = () => {
   $("mensagem").textContent = `Você acertou ${placar}. O mais importante é lembrar: na dúvida, pare, respire e confirme por outro caminho.`;
   $("retorno").textContent = "";
   $("opcoes").hidden = true;
+  if (CONFIG.urlFormulario) {
+    $("retorno").innerHTML = '<p>Gostou? Conte o que achou do site.</p><button type="button" id="ir-opiniao">Dar minha opinião</button>';
+    $("ir-opiniao").onclick = () => { abrirAba($("aba-opiniao")); $("aba-opiniao").focus(); };
+  }
   $("proxima").textContent = "Praticar de novo";
   atual = -1;
   registrar("treino concluído", placar).catch(() => {});

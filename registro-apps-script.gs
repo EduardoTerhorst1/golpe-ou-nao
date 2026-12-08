@@ -1,4 +1,3 @@
-// Cole em: Planilha Google > Extensões > Apps Script
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);
   // impede que o texto digitado vire fórmula na planilha

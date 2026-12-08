@@ -34,6 +34,38 @@ if (CONFIG.urlFormulario) {
   }
 }
 
+/* ---------- Avaliações de quem respondeu o formulário (vindas do Apps Script) ---------- */
+async function carregarAvaliacoes() {
+  if (!CONFIG.urlRegistro) return;
+  $("depoimentos").hidden = false;
+  try {
+    const r = await fetch(CONFIG.urlRegistro + "?acao=avaliacoes");
+    const d = await r.json();
+    const lista = $("lista-depoimentos");
+    lista.replaceChildren();
+    // Tudo entra com textContent: o que as pessoas escrevem nunca vira código da página.
+    d.avaliacoes.forEach(a => {
+      const li = document.createElement("li");
+      const nome = document.createElement("strong");
+      nome.textContent = a.nome;
+      const estrelas = document.createElement("span");
+      estrelas.setAttribute("aria-hidden", "true");
+      estrelas.className = "estrelas";
+      estrelas.textContent = "★".repeat(a.nota) + "☆".repeat(5 - a.nota);
+      const texto = document.createElement("small");
+      texto.textContent = "Sente-se preparado(a) para reconhecer um golpe: " + a.nota + " de 5";
+      li.append(nome, estrelas, texto);
+      lista.append(li);
+    });
+    $("resumo-depoimentos").textContent = d.total
+      ? `${d.total} ${d.total === 1 ? "pessoa avaliou" : "pessoas avaliaram"}. Em média, sentem-se preparadas com nota ${String(d.media).replace(".", ",")} de 5.`
+      : "Ainda não há avaliações. Seja a primeira pessoa a opinar!";
+  } catch {
+    $("depoimentos").hidden = true; // se falhar, o resto do site segue normal
+  }
+}
+carregarAvaliacoes();
+
 const abas = [...document.querySelectorAll('[role="tab"]')].filter(a => !a.hidden);
 function abrirAba(aba) {
   abas.forEach(a => {
